@@ -1,0 +1,19 @@
+[Unit]
+Description=Auto start SuperF basic 4 lines on boot
+After=network.target
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=danicayang
+WorkingDirectory=/home/danicayang/SuperF_basic_4lines/
+ExecStart=/bin/bash /home/danicayang/start_superf.sh
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=120
+Environment="XDG_RUNTIME_DIR=/run/user/1000"
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target
